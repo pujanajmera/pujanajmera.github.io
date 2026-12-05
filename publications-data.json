@@ -285,7 +285,7 @@
     "preprint": false,
     "bibtex": "@article{Lewis_2026, title={A protein-based model of carbon monoxide dehydrogenase exhibits tunable covalency across cluster oxidation and ligand-bound states}, volume={17}, ISSN={2041-6539}, url={http://dx.doi.org/10.1039/d6sc00023a}, DOI={10.1039/d6sc00023a}, number={22}, journal={Chemical Science}, publisher={Royal Society of Chemistry (RSC)}, author={Lewis, Luke C. and Badve, Prajakta and Vaca, Itzel P. and Ajmera, Pujan and Lee, Yuri and Alexandrova, Anastassia N. and Meier, Katlyn K. and Shafaat, Hannah S.}, year={2026}, pages={11042–11061} }",
     "published_as": [],
-    "citations": 3,
+    "citations": 4,
     "pmcid": "13108493",
     "corresponding": [
       "h shafaat"
