@@ -73,7 +73,7 @@
     "preprint": false,
     "bibtex": "@article{Eberhart_2025, title={Methods for Theoretical Treatment of Local Fields in Proteins and Enzymes}, volume={125}, ISSN={1520-6890}, url={http://dx.doi.org/10.1021/acs.chemrev.4c00471}, DOI={10.1021/acs.chemrev.4c00471}, number={7}, journal={Chemical Reviews}, publisher={American Chemical Society (ACS)}, author={Eberhart, Mark E. and Alexandrova, Anastassia N. and Ajmera, Pujan and Bím, Daniel and Chaturvedi, Shobhit S. and Vargas, Santiago and Wilson, Timothy R.}, year={2025}, month=Feb, pages={3772–3813} }",
     "published_as": [],
-    "citations": 42,
+    "citations": 43,
     "corresponding": [
       "m eberhart",
       "a alexandrova"
