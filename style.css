@@ -1,57 +1,67 @@
-/* Shared styles for every page. Simple on purpose: one system serif (Palatino), quiet
-   blue links, small-caps section headings, and no decoration beyond hairline rules. */
+/* Shared styles for every page, in the spirit of an early-2000s academic homepage:
+   a white page box on a gray backdrop, Verdana text with Georgia headings, a boxed
+   nav bar, shaded section headings, and classic blue/purple underlined links. */
 
 /* ---------- Base ---------- */
 
+html {
+  background: #d9dadc;
+}
+
 body {
   max-width: 44rem;
-  margin: 2.5rem auto 3rem;
-  padding: 0 1.5rem;
-  font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  font-size: 17.5px;
+  margin: 1.5rem auto;
+  padding: 1.5rem 2rem 2rem;
+  border: 1px solid #a9adb3;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 14px;
   line-height: 1.6;
   color: #222;
-  background: #fdfcf9;
+  background: #fff;
 }
 
 h1, h2, h3 {
-  font-weight: normal;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: bold;
 }
 
 h1 {
   margin: 0;
-  font-size: 2.2em;
-  line-height: 1.15;
+  padding-bottom: 0.3rem;
+  border-bottom: 3px double #8a94a6;
+  font-size: 2em;
+  line-height: 1.2;
+  color: #1f2f4f;
 }
 
-/* Section headings (News, Preprints, ...): small caps over a hairline. */
+/* Section headings (News, Preprints, ...): a shaded band with a dark edge. */
 section:not(.theme) > h2 {
   margin: 0 0 0.75rem;
-  padding-bottom: 0.2rem;
-  border-bottom: 1px solid #ddd;
+  padding: 0.2rem 0.5rem;
+  border-left: 4px solid #1f2f4f;
+  background: #e8edf5;
   font-size: 1.15em;
-  font-variant: small-caps;
-  letter-spacing: 0.06em;
-  text-transform: lowercase;
+  color: #1f2f4f;
 }
 
 a {
-  color: #1d5b8c;
-  text-decoration-color: rgba(29, 91, 140, 0.35);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  color: #0033aa;
+}
+
+a:visited {
+  color: #663399;
 }
 
 a:hover {
-  text-decoration-color: currentColor;
+  color: #cc3300;
 }
 
 header {
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.5rem;
 }
 
 section {
-  margin: 0 0 2rem;
+  margin: 0 0 1.75rem;
 }
 
 [hidden] {
@@ -60,30 +70,40 @@ section {
 
 /* ---------- Navigation ---------- */
 
+/* A boxed bar: Home | Research | ... */
 nav {
-  margin-bottom: 2rem;
-  font-variant: small-caps;
-  letter-spacing: 0.05em;
-  text-transform: lowercase;
+  margin: -0.25rem 0 1.5rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #b8c2d3;
+  background: #eef1f6;
+  font-size: 0.95em;
 }
 
 nav a {
+  font-weight: bold;
   text-decoration: none;
 }
 
-/* "Home · Research · ...": the dot sits outside the links so it isn't underlined. */
-nav a + a::before {
-  content: "\00B7";
-  display: inline-block;
-  margin: 0 0.6em;
-  color: #aaa;
+nav a:visited {
+  color: #0033aa;
 }
 
-nav a:hover,
+nav a:hover {
+  color: #cc3300;
+  text-decoration: underline;
+}
+
+/* The bar sits outside the links so it isn't underlined. */
+nav a + a::before {
+  content: "|";
+  display: inline-block;
+  margin: 0 0.55em;
+  color: #8a94a6;
+  font-weight: normal;
+}
+
 nav a.active {
   color: #222;
-  text-decoration: underline;
-  text-decoration-color: currentColor;
 }
 
 /* ---------- Home ---------- */
@@ -123,7 +143,7 @@ nav a.active {
 }
 
 .news-date {
-  color: #666;
+  font-weight: bold;
 }
 
 .news-date::after {
@@ -152,7 +172,12 @@ nav a.active {
   text-decoration: none;
 }
 
+.paper-title-text:visited {
+  color: #0033aa;
+}
+
 .paper-title-text:hover {
+  color: #cc3300;
   text-decoration: underline;
 }
 
@@ -184,7 +209,7 @@ nav a.active {
   border: 0;
   background: none;
   font: inherit;
-  color: #1d5b8c;
+  color: #0033aa;
   text-decoration: underline;
   cursor: pointer;
 }
@@ -252,7 +277,8 @@ nav a.active {
 .research-num {
   display: inline-block;
   min-width: 2em;
-  color: #999;
+  color: #1f2f4f;
+  font-weight: bold;
 }
 
 /* Roman numeral beside each theme heading, set like the heading itself. */
@@ -263,17 +289,18 @@ section.theme {
 
 section.theme {
   padding-top: 0.5rem;
-  border-top: 1px solid #e4e2dc;
+  border-top: 1px dotted #a9adb3;
 }
 
 .theme h2 {
   font-size: 1.35em;
+  color: #1f2f4f;
 }
 
 .theme-num {
   margin: 0.74em 0;
   font-size: 1.35em;
-  color: #999;
+  color: #1f2f4f;
 }
 
 .theme h3 {
@@ -337,8 +364,9 @@ section.theme {
 
 @media (max-width: 600px) {
   body {
-    margin: 1rem auto 2rem;
-    padding: 0 1rem;
+    margin: 0;
+    padding: 1rem;
+    border: 0;
   }
   .profile-photo {
     width: 96px;
