@@ -35,6 +35,20 @@
     });
   }
 
+  // Opened straight from the folder (file://), there is no server to map "research" to
+  // research.html, so point the site's own links at the files themselves.
+  function linkFilesWhenLocal() {
+    if (window.location.protocol !== 'file:') {
+      return;
+    }
+    document.querySelectorAll('a[href]').forEach(function (link) {
+      var match = link.getAttribute('href').match(/^(\/|[a-z-]+)(#.*)?$/);
+      if (match) {
+        link.setAttribute('href', (match[1] === '/' ? 'index' : match[1]) + '.html' + (match[2] || ''));
+      }
+    });
+  }
+
   function applyCvFlag() {
     var showCV = !window.SITE_FLAGS || window.SITE_FLAGS.showCV !== false;
     if (!showCV) {
@@ -45,6 +59,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    linkFilesWhenLocal();
     applyCvFlag();
     markCurrentPage();
   });
