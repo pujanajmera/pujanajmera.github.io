@@ -13,7 +13,7 @@ window.NEWS = [
   },
   {
     date: "2026-11-01",
-    text: 'Our preprint on the need for polarizable electric field descriptions for catalysis, led by undergrad mentee Giacomo Berti, now on <a href="https://doi.org/10.26434/chemrxiv.15011426/v2">ChemRxiv</a>!'
+    text: 'Our preprint on the need for polarizable electric field descriptions for catalysis, led by undergrad mentee Giacomo, now on <a href="https://doi.org/10.26434/chemrxiv.15011426/v2">ChemRxiv</a>!'
   },
   {
     date: "2026-05-20",
