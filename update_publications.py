@@ -576,7 +576,7 @@ def render_html(sections_html):
     <a href=\"research.html\">Research</a>
     <a href=\"publications.html\">Publications</a>
     <a href=\"software.html\">Software</a>
-    <a class=\"cv-link\" href=\"documents/CV.pdf\" target=\"_blank\" rel=\"noopener\">CV</a>
+    <a class=\"cv-link\" href=\"cv.html\">CV</a>
     <a href=\"news.html\">News</a>
   </nav>
   <header>

@@ -1,0 +1,197 @@
+%-------------------------
+% Resume in Latex
+% Author : Sourabh Bajaj
+% Website: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,10pt]{article}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[pdftex]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{etaremune}
+\usepackage{xcolor}
+\newcommand{\gray}[1]{\textcolor{gray}{#1}}
+\definecolor{lineblue}{HTML}{2774AE}
+\usepackage{layout}
+\usepackage{tabularx}
+\usepackage[
+    top=0.5in,
+    bottom=0.5in,
+    left=0.75in,
+    right=0.75in
+]{geometry}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-10pt}\scshape\raggedright\large
+}{}{0em}{}[\color{lineblue}\titlerule \vspace{-5pt}]
+
+%-------------------------
+% Custom commands
+\def \ifempty#1{\def\temp{#1} \ifx\temp\empty }
+\renewcommand{\labelitemii}{$\circ$}
+
+%-------------------------------------------
+%%%%%%  CV STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING-----------------
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  \textbf{\Large Pujan Ajmera} & \href{mailto:ajmerapujan@gmail.com}{ajmerapujan@gmail.com},
+  \href{mailto:pujanajmera1@chem.ucla.edu}{pujanajmera1@chem.ucla.edu}\\
+\end{tabular*}
+
+%-----------EDUCATION-----------------
+\section{\textbf{Education}}
+
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{}p{0.8\textwidth}@{\extracolsep{\fill}}r@{}}
+
+{\textbf{University of California, Los Angeles (UCLA)} } & {2022 -- 2027} \\ {\textit{Ph.D. Chemistry, Theory \& Computation, GPA: 4.00/4.00}} \\ {$\cdot$ Advisor: Anastassia N. Alexandrova} \\
+{\textbf{University of Michigan, Ann Arbor (UMich)} } & {2018 -- 2021} \\ {\textit{B.S.E. Engineering Physics, Summa Cum Laude}} \\ {$\cdot$ Minor: Biophysics} \\
+
+\end{tabular*}
+
+%-----------EXPERIENCE-----------------
+\section{\textbf{Research Experience}}
+
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{}p{0.8\textwidth}@{\extracolsep{\fill}}r@{}}
+
+{\textbf{Graduate Researcher}, University of California, Los Angeles} & {2022 -- Present} \\ {\textit{Alexandrova Lab}} \\
+    {$\cdot$ Enzyme control of multiconfigurational electronic structure in  metalloenzymes} \\
+    {$\cdot$ Methods for analyzing 3D fluctuating electrostatics in enzymes and their role in reactivity and electronic structure} \\
+{\textbf{Research Assistant}, University of Michigan, Ann Arbor} & {2019 -- 2022} \\ {\textit{Frank Lab}} \\ {$\cdot$ Machine learning for RNA secondary structure and prediction of inhibitor binding} \\
+{\textbf{Research Assistant}, University of Michigan, Ann Arbor} & {2018 -- 2021} \\ {\textit{Walter Lab}} \\ {$\cdot$ Riboswitch co/post-transcriptional dynamics using FRET and probe kinetics} \\
+
+\end{tabular*}
+
+%%%%
+% \href{https://doi.org/X}{X}
+%%%%
+%--------PUBLICATIONS------------
+\section{\textbf{Publications}}
+    $^\dag$: First author, $^*$: Corresponding author
+    \begin{etaremune}[topsep=1pt,itemsep=0pt]
+        \item {{Teptarakulkarn, P., Ando, S., \textbf{Ajmera, P.}, Jayasekara, H., Goswami, A., Adhami, N., Spokoyny, A.M., Alexandrova, A.N., Shafaat, H.S.$^*$. Targeting Electrostatic Manipulation of Artificial Metalloenzymes: Lessons from a Model Hydrogenase. \textit{Under review}.}}
+        \item {{Berti, G., \textbf{Ajmera, P.}, Qian, J., Alexandrova, A.N.$^*$. Polarization Is Required to Model Electrostatic Preorganization: The Case of Chorismate Mutase. \textit{Under review}. Preprint DOI: \href{https://doi.org/10.26434/chemrxiv.15011426/v1}{10.26434/chemrxiv.15011426}}}
+        \item {{\textbf{Ajmera, P.}$^\dag$, Guion, D.$^\dag$, Barnes, S., Sadun, A.A., Alexandrova, A.N.$^*$. Molecular Mechanism of Mitochondrial Complex I Disruption by m.14484T$>$C Underlying Leber Hereditary Optic Neuropathy. \textit{Under review}. Preprint DOI: \href{https://doi.org/10.64898/2026.01.28.701874}{10.64898/2026.01.28.701874}}}
+        \item {{\textbf{Ajmera, P.}$^\dag$, Farley, L. M.$^\dag$, Minnetian, N.$^\dag$, King, R.P., Jayasekara, H., Chaturvedi, S., Yang, J., Alexandrova, A.N.$^*$, Rovis, T.$^*$ (2026). Designing an Artificial Metalloenzyme for Re(I)-Catalyzed CO$_2$ Photoreduction. \textit{ACS Catalysis}}}
+        \item {{Lewis, L. C., Badve, P.,  Vaca, I., \textbf{Ajmera, P.}, Lee, Y., Alexandrova, A.N., Meier, K., Shafaat, H.S.$^*$ (2026). A protein-based model of carbon monoxide dehydrogenase exhibits tunable covalency across cluster oxidation and ligand-bound states. \textit{Chem. Sci., 17}(22), 11042–11061.}}
+        \item {{Chaturvedi, S., Goswami, A., Qian, J., Petersen, A., \textbf{Ajmera, P.}, Alexandrova, A.N.$^*$ (2025). Distinct Electric Fields Enable Common Catalytic Function in Structurally Diverse Enzymes. \textit{JACS, 147}}(35), 32225–32237}.
+        \item {{\textbf{Ajmera, P.}$^\dag$, Vargas, S., Chaturvedi, S., Hennefarth, M., Alexandrova, A.N.$^*$ (2025). \textit{PyCPET} - Computing Heterogeneous 3D Protein Electric Fields and Their Dynamics. \textit{JCTC, 21}(8), 4299-4308.}}
+        \item {{Eberhart, M.$^*$, Alexandrova, A.N.$^*$, \textbf{Ajmera, P.}, Bím, D., Chaturvedi, S., Vargas, S., Wilson, T. (2025). Methods for Theoretical Treatment of Local Fields in Proteins and Enzymes. \textit{Chemical Reviews, 125}(7), 3772-3813.}}
+        \item {{Chaturvedi, S., Vargas, S., \textbf{Ajmera, P.}, Alexandrova, A.N.$^*$ (2024). Directed Evolution Optimizes Electric Field in Protoglobin for Non-Native Catalysis. \textit{JACS, 146}}(24), 16670–16680.}
+        \item {{Fuller III, J., Barnes, S., Sadun, L.A., \textbf{Ajmera, P.}, Alexandrova, A.N.$^*$, Sadun, A.A.$^*$ (2023). Coenzyme Q10 trapping in mitochondrial Complex I underlies Leber’s Hereditary Optic Neuropathy. \textit{PNAS, 120}(39), e2304884120}}
+        \item {{Chauvier, A., \textbf{Ajmera, P.}, Yadav, R., Walter, N.G.$^*$ (2021). Dynamic competition between a ligand and transcription factor NusA governs riboswitch-mediated transcription regulation. \textit{PNAS, 118}(47), e2109026118}}
+        \item {{Zhang, K., Abdallah, K., \textbf{Ajmera, P.}, Finos, K., Looka, A., Mekhael, J., and Frank, A.T.$^*$ (2021). CS-Annotate: A Tool for Using NMR Chemical Shifts to Annotate RNA Structure. \textit{JCIM, 61}(4), 1545-1549.}}
+    \end{etaremune}
+
+ %--------HONORS AND AWARDS AND FELLOWSHIPS------------
+\section{\textbf{Fellowships, Awards, \& Honors}}
+
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{}p{0.8\textwidth}@{\extracolsep{\fill}}r@{}}
+
+{Dissertation Year Fellowship, UCLA} & {2026 -- 2027} \\
+{Jim \& Barbara Tsay Excellence in Research Award, UCLA} & {2026} \\
+{John Stauffer Excellence in Second Year Academics and Research Award, UCLA} & {2025} \\
+{Michael E. Jung Excellence in Teaching Award, UCLA} & {2024} \\
+{Honorable Mention, NSF GRFP} & {2024} \\
+{NSF Quantum Science and Engineering Fellowship, UCLA} & {2023 -- 2024} \\
+{Summer Mentored Research Fellowship, UCLA} & {2023} \\
+{University Fellowship, UCLA} & {2022} \\
+{Exceptional Undergraduate Student Award, UMich Biophysics} & {2022} \\
+{Distinguished Achievement Undergraduate Award, UMich Engineering Physics} & {2022} \\
+{Ronald P. Nordgren Scholarship, UMich} & {2020} \\
+{Charles F. Barth Jr. Prize, UMich} & {2020} \\
+\end{tabular*}
+
+%--------PRESENTATIONS------------
+\section{\textbf{Presentations}}
+    \begin{etaremune}[topsep=1pt,itemsep=0pt]
+        \item{{``Electrostatic Control of a Strongly Correlated NiFe$_4$S$_4$ Cluster'', Poster at 2026 Annual Meeting of the Marcus Center of Theoretical Chemistry.}}
+        \item{{``Mapping dynamic 3-dimensional active-site electrostatics onto transition metal cluster properties and reactivity in enzymes'', Poster at 2026 8th Southern California Theoretical Chemistry Symposium.}}
+        \item{{``Electrostatic Influence on the Electronic Structure of Ni,Fe Carbon Monoxide Dehydrogenase and Mimics'', Poster at 2026 Metals in Biology GRC and Bioinorganic Chemistry GRS.}}
+        \item{{``Electrostatic Influence on the Electronic Structure of Ni,Fe Carbon Monoxide Dehydrogenase and Mimics'', Talk at 2025 Southern California Bioinorganic Symposium.}}
+        \item{{``Evolution of Electric Fields for Catalyzing Enzyme Reactions'', Poster at 2025 UCLA Seaborg Symposium.}}
+        \item{{``Electric Fields in Enzymatic Catalysis'', Poster at 2024 University of California Chemical Symposium.}}
+        \item{{``Electric Fields in Enzymatic Catalysis'', Poster at 2024 UCLA Glenn T. Seaborg Symposium.}}
+        \item{{``Competition between ligand binding and transcription rate modulates riboswitch-mediated regulation of transcription'', Poster at 2020 Biophysical Society Conference General Poster Session and Undergraduate Poster Competition.}}
+    \end{etaremune}
+
+%--------TEACHING------------
+\section{\textbf{Teaching}}
+
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{}p{0.8\textwidth}@{\extracolsep{\fill}}r@{}}
+{TA for Chem 110B: Statistical Mechanics, UCLA} & {2026} \\
+{TA for Chem 126A/226A: Computational Methods for Chemists, UCLA} & {2025} \\
+{TA for Chem 113A: Introduction to Quantum Mechanics (2 quarters), UCLA} & {2023} \\
+{TA for Biophysics 450/550: Laboratory Techniques in Biophysics (3 semesters), UMich} & {2019 -- 2022} \\
+{Grader for Physics 406: Statistical and Thermal Physics, UMich} & {2021} \\
+{Curriculum Developer for Physics 401: Lagrangian \& Hamiltonian Mechanics, UMich} & {2021} \\
+{TA for Knot Theory in Michigan Math \& Science Scholars, UMich} & {2019} \\
+\end{tabular*}
+
+%--------MENTORING------------
+\section{\textbf{Mentorship}}
+
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{}p{0.75\textwidth}@{\extracolsep{\fill}}r@{}}
+{Katherine Coffin, Graduate} & {Sept. 2026 -- Nov. 2026} \\
+{Giacomo Berti, Undergraduate} & {Feb. 2026 -- Present} \\
+{Bonnie Qian, Undergraduate} & {2024 -- 2025} \\
+{Hiran Jayasekara, Undergraduate (now PhD student, UChicago)} & {2023 -- 2025} \\
+\end{tabular*}
+
+  %--------GRANTS------------
+\section{\textbf{Grants}}
+
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{}p{0.8\textwidth}@{\extracolsep{\fill}}r@{}}
+{NSF ACCESS: Electron Transfer in Carbon Monoxide Dehydrogenases} & {2024 -- 2026} \\
+{NSF ACCESS: Accelerating Computation and Characterization of Enzyme Electric Fields} & {2024 -- 2025} \\
+\end{tabular*}
+
+ %--------PROFESSIONAL ORGANIZATIONS------------
+\section{\textbf{Professional Organizations and Service}}
+
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{}p{0.8\textwidth}@{\extracolsep{\fill}}r@{}}
+
+{Graduate Admissions Reviewer, UCLA Chemistry (Theory and Computation PhD track)} & {2025 -- 2026} \\
+
+{ACS Peer Reviewer: \textit{J. Phys. Chem. A \& B, ACS Catalysis}} & {2024 -- Present} \\
+
+{Biophysical Society: UMich student chapter president and representative} & {2020 -- 2022} \\
+\end{tabular*}
+
+%-------------------------------------------
+
+
+
+\end{document}

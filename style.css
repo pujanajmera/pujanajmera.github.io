@@ -298,3 +298,41 @@ section.theme {
     column-gap: 0.75rem;
   }
 }
+
+/* CV page (generated from documents/CV.tex by build_cv.py):
+   each entry is a line with its dates on the right, then optional details and bullets. */
+.cv-section h2 {
+  margin: 0.6rem 0 0.4rem;
+}
+
+.cv-item {
+  margin: 0.3rem 0;
+}
+
+.cv-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+}
+
+.cv-when {
+  white-space: nowrap;
+}
+
+.cv-detail {
+  margin: 0;
+}
+
+.cv-item ul {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.cv-note {
+  margin: 0.5rem 0;
+}
+
+.cv-list li {
+  margin-bottom: 0.4rem;
+}
