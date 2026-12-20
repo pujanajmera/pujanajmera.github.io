@@ -18,8 +18,7 @@
     }
   }, true);
 
-  // Pages are linked without ".html" (GitHub Pages serves /research from research.html),
-  // so "/research", "/research.html" and "research" all name the same page.
+  // "/research", "/research.html" and "research" all name the same page.
   function pageName(path) {
     var name = path.split('/').pop().replace(/\.html$/, '');
     return name === 'index' ? '' : name;
@@ -35,16 +34,17 @@
     });
   }
 
-  // Opened straight from the folder (file://), there is no server to map "research" to
-  // research.html, so point the site's own links at the files themselves.
-  function linkFilesWhenLocal() {
-    if (window.location.protocol !== 'file:') {
+  // Pages link to the files themselves (research.html), which works anywhere, even opened
+  // straight from the folder. Served over the web, show clean addresses instead
+  // (/research), which GitHub Pages maps back to the same files.
+  function useCleanLinks() {
+    if (!/^https?:$/.test(window.location.protocol)) {
       return;
     }
     document.querySelectorAll('a[href]').forEach(function (link) {
-      var match = link.getAttribute('href').match(/^(\/|[a-z-]+)(#.*)?$/);
+      var match = link.getAttribute('href').match(/^([a-z-]+)\.html(#.*)?$/);
       if (match) {
-        link.setAttribute('href', (match[1] === '/' ? 'index' : match[1]) + '.html' + (match[2] || ''));
+        link.setAttribute('href', (match[1] === 'index' ? '/' : match[1]) + (match[2] || ''));
       }
     });
   }
@@ -59,7 +59,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    linkFilesWhenLocal();
+    useCleanLinks();
     applyCvFlag();
     markCurrentPage();
   });
