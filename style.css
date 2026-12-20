@@ -170,11 +170,11 @@ nav a.active {
   font-size: 0.9em;
 }
 
-/* Graphical abstract in a column left of the paper. publications.js sets --figure-top
+/* Graphical abstract in a column right of the paper. publications.js sets --figure-top
    (to center it beside the title, authors and journal line) and the card's min-height. */
 .paper-card.has-figure {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 200px;
   column-gap: 1rem;
   align-content: start;
 }
@@ -184,11 +184,11 @@ nav a.active {
 }
 
 .paper-card.has-figure .paper-info > * {
-  grid-column: 2;
+  grid-column: 1;
 }
 
 .paper-figure {
-  grid-column: 1;
+  grid-column: 2;
   grid-row: 1 / span 4;
   position: relative;
 }
@@ -294,7 +294,7 @@ section.theme {
     height: 96px;
   }
   .paper-card.has-figure {
-    grid-template-columns: 104px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 104px;
     column-gap: 0.75rem;
   }
 }
