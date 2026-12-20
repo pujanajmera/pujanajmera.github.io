@@ -1,5 +1,5 @@
 /* Shared styles for every page, kept close to plain HTML: the browser's own font,
-   default link colors (blue, purple once visited), and rules between sections. */
+   underlined links (muted navy, purple once visited), and rules between sections. */
 
 /* ---------- Base ---------- */
 
@@ -9,6 +9,15 @@ body {
   line-height: 1.45;
   color: #000;
   background: #fff;
+}
+
+/* Links: a muted navy instead of the browser's bright blue, dusty purple once visited. */
+a {
+  color: #1a4d80;
+}
+
+a:visited {
+  color: #6b4c7a;
 }
 
 h1 {
@@ -143,7 +152,7 @@ nav a.active {
   border: 0;
   background: none;
   font: inherit;
-  color: LinkText;
+  color: #1a4d80;
   text-decoration: underline;
   cursor: pointer;
 }
