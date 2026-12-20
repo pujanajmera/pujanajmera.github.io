@@ -345,3 +345,8 @@ section.theme {
 .cv-list li {
   margin-bottom: 0.4rem;
 }
+
+.cv-pdf {
+  font-size: 1rem;
+  font-weight: normal;
+}

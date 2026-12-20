@@ -1,0 +1,41 @@
+name: Build CV PDF
+
+# Compiles documents/CV.tex into documents/CV.pdf whenever the .tex changes, so the PDF
+# linked from the CV page always matches. (cv.html itself is rebuilt by hand: python build_cv.py)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - documents/CV.tex
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile CV.tex
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: CV.tex
+          working_directory: documents
+
+      - name: Commit CV.pdf
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add documents/CV.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m 'Rebuild CV.pdf from CV.tex'
+            git pull --rebase
+            git push
+          else
+            echo 'CV.pdf already up to date.'
+          fi

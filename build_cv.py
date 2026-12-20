@@ -56,7 +56,7 @@ PAGE = """<!DOCTYPE html>
   </nav>
 
   <header>
-    <h1>CV</h1>
+    <h1>CV <small class="cv-pdf">(<a href="documents/CV.pdf">PDF</a>)</small></h1>
 {contact}
   </header>
 
