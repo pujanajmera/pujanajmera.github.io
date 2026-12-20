@@ -8,6 +8,14 @@
 // which always resolves to the latest version.
 window.NEWS = [
   {
+    date: "2026-12-10",
+    text: 'Our work on installing and tuning rhenium-phenanthroline complexes in metalloenzymes is now published in <a href="https://doi.org/10.1021/acscatal.6c06588"><i>ACS Catalysis</i></a>.'
+  },
+  {
+    date: "2026-11-01",
+    text: 'Our preprint on the need for polarizable electric field descriptions for catalysis, now on <a href="https://doi.org/10.26434/chemrxiv.15011426/v2">ChemRxiv</a>!'
+  },
+  {
     date: "2026-05-20",
     text: "Honored to receive the Dissertation Year Fellowship for 2026–2027."
   },
