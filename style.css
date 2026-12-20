@@ -1,127 +1,68 @@
-/* Shared styles for every page. One typeface (Source Serif 4) throughout. */
-
-@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap");
-
-:root {
-  color-scheme: light;
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #f1f4f8;
-  --text: #16181d;
-  --text-muted: #5b6270;
-  --border: rgba(16, 24, 40, 0.09);
-  --accent: #1d5f9b;
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.05);
-  --radius: 12px;
-  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-}
+/* Shared styles for every page, kept close to plain HTML: the browser's own font,
+   default link colors (blue, purple once visited), and rules between sections. */
 
 /* ---------- Base ---------- */
 
 body {
-  font-family: var(--font-serif);
-  font-size: 1.0625rem;
-  margin: 0 auto;
-  padding: 2rem;
-  max-width: 50rem;
-  min-height: 100vh;
-  line-height: 1.6;
-  color: var(--text);
-  background: var(--bg);
-  -webkit-font-smoothing: antialiased;
-}
-
-h1, h2, h3 {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  max-width: 48rem;
+  margin: 1.5rem 2rem 3rem;
+  line-height: 1.45;
+  color: #000;
+  background: #fff;
 }
 
 h1 {
   margin: 0;
-  font-size: 2.1rem;
-  line-height: 1.2;
-}
-
-h2 {
-  margin-top: 0;
-  font-size: 1.3rem;
-}
-
-a {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
-}
-
-ul {
-  padding-left: 1.25rem;
 }
 
 header {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 }
 
+/* Rules between the header and each section, like <hr>. */
 section {
-  margin-bottom: 2.75rem;
+  margin: 0;
+  padding: 0.25rem 0 0.75rem;
+  border-top: 1px solid #999;
 }
 
-footer {
-  color: var(--text-muted);
-  font-size: 0.95rem;
+[hidden] {
+  display: none !important;
 }
 
 /* ---------- Navigation ---------- */
 
 nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 1.25rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.25rem;
 }
 
-nav a {
-  font-weight: 500;
+/* "Home | Research | ...": the bar sits outside the links so it isn't underlined. */
+nav a + a::before {
+  content: "|";
+  display: inline-block;
+  margin: 0 0.5em;
+  color: #000;
+  text-decoration: none;
 }
 
 nav a.active {
-  color: var(--text);
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.4em;
+  color: #000;
+  font-weight: bold;
+  text-decoration: none;
 }
 
+/* ---------- Home ---------- */
 
-
-
-/* ---------- Home: intro + news column ---------- */
-
-
-.intro-title {
-  margin: 0.35rem 0 0;
-  color: var(--text-muted);
-}
-
+.intro-title,
 .profile-links {
-  margin: 0.5rem 0 0;
-  color: var(--text-muted);
+  margin: 0.25rem 0 0;
 }
 
-
-
-
-/* Square photo floated beside the About text. */
 .profile-photo {
   float: right;
   width: 128px;
   height: 128px;
-  margin: 0.25rem 0 0.75rem 1.25rem;
-  border-radius: 4px;
+  margin: 1rem 0 0.75rem 1.25rem;
   object-fit: cover;
 }
 
@@ -131,74 +72,110 @@ nav a.active {
   clear: both;
 }
 
-
-/* ---------- News (home panel + news page) ---------- */
+/* ---------- News ---------- */
 
 .news-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  padding-left: 1.25rem;
 }
 
 .news-item {
-  display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
-  gap: 1rem;
-  font-size: 0.95rem;
-  padding: 0.4rem 0;
+  margin-bottom: 0.35rem;
 }
 
-.news-item:first-child {
-  padding-top: 0;
-}
-
-.news-item:last-child {
-  padding-bottom: 0;
+.news-date,
+.news-text {
+  display: inline;
 }
 
 .news-date {
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  font-weight: 600;
-  white-space: nowrap;
-  padding-top: 0.1rem;
+  font-weight: bold;
 }
 
-.news-empty {
-  color: var(--text-muted);
+.news-date::after {
+  content: ":";
+  margin-right: 0.3em;
 }
-
-.news-more {
-  margin: 0.5rem 0 0;
-  font-size: 0.95rem;
-}
-
-
 
 /* ---------- Publications ---------- */
 
 .paper-list {
+  padding-left: 0;
   list-style: none;
-  padding: 0;
-  margin: 0;
 }
 
 .paper-card {
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--border);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: start;
+  margin: 0 0 1.1rem;
 }
 
-/* Graphical abstract: in a column left of the whole paper, all at one width. The image is
-   centered between the title's top and the journal line's bottom; publications.js sets
-   --figure-top, since that span depends on how the text wraps. */
+.paper-year {
+  margin: 1.25rem 0 0.5rem;
+}
+
+.paper-title-text {
+  font-weight: bold;
+}
+
+.author-name {
+  text-decoration: underline;
+}
+
+.paper-meta,
+.citation-count {
+  display: inline;
+}
+
+.paper-meta cite {
+  font-style: italic;
+}
+
+.citation-count::before {
+  content: " \2014  ";
+}
+
+/* Paper / Cite as plain bracketed links: [Paper] [Cite] */
+.paper-actions {
+  margin-top: 0.15rem;
+}
+
+.paper-action {
+  margin-right: 0.4em;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: LinkText;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.paper-action::before {
+  content: "[";
+}
+
+.paper-action::after {
+  content: "]";
+}
+
+.paper-bibtex {
+  margin: 0.5rem 0 0;
+  padding: 0.5rem;
+  border: 1px dashed #999;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.85em;
+}
+
+.page-note {
+  margin-top: 1.5rem;
+  font-size: 0.9em;
+}
+
+/* Graphical abstract in a column left of the paper. publications.js sets --figure-top
+   (to center it beside the title, authors and journal line) and the card's min-height. */
 .paper-card.has-figure {
+  display: grid;
   grid-template-columns: 200px minmax(0, 1fr);
-  column-gap: 0.85rem;
-  row-gap: 0;
+  column-gap: 1rem;
   align-content: start;
 }
 
@@ -216,352 +193,105 @@ nav a.active {
   position: relative;
 }
 
-.paper-card:last-child {
-  border-bottom: none;
-}
-
 .paper-figure img {
   position: absolute;
   top: var(--figure-top, 0);
   left: 0;
-  display: block;
-  box-sizing: border-box;
   width: 100%;
   height: auto;
 }
 
-.paper-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.5rem;
-}
-
-/* Paper / Cite: quiet outlined pills that pick up the accent on hover. */
-.paper-action {
-  font: inherit;
-  font-size: 0.78rem;
-  font-weight: 500;
-  line-height: 1;
-  padding: 0.3rem 0.7rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: none;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-
-.paper-action:hover,
-.paper-action[aria-expanded="true"] {
-  color: var(--accent);
-  border-color: var(--accent);
-  text-decoration: none;
-}
-
-.paper-bibtex {
-  margin: 0.6rem 0 0;
-  padding: 0.75rem;
-  border-radius: 8px;
-  background: var(--surface-2);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.paper-info {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.paper-title {
-  margin-bottom: 0.35rem;
-}
-
-.paper-title-text {
-  font-weight: 600;
-  color: var(--text);
-}
-
-
-
-.paper-authors {
-  font-size: 0.95rem;
-}
-
-.paper-year {
-  margin: 1.75rem 0 0.25rem;
-  font-size: 1.05rem;
-  color: var(--text-muted);
-}
-
-.paper-year:first-of-type {
-  margin-top: 0.5rem;
-}
-
-.page-note {
-  color: var(--text-muted);
-  font-size: 0.85rem;
-}
-
-.paper-meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.paper-meta {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-}
-
-.author-name {
-  color: var(--text);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-}
-
-.venue-link {
-  color: inherit;
-}
-
-.venue-link:hover {
-  text-decoration: none;
-}
-
-.citation-count {
-  flex: 0 0 auto;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  white-space: nowrap;
-}
-
-
-
-
-
-
-
 /* ---------- Research ---------- */
 
-.research-lede {
-  max-width: 46rem;
-  margin: 0.75rem 0 0;
-  font-size: 1.1rem;
-  line-height: 1.65;
-}
-
 .research-contents {
+  padding-left: 0;
   list-style: none;
-  margin: 0 0 1rem;
-  padding: 0;
-}
-
-.research-contents a {
-  display: flex;
-  gap: 0.75rem;
-  padding: 0.15rem 0;
-  color: var(--text);
-  font-size: 0.95rem;
-  line-height: 1.4;
-}
-
-
-.research-contents a:hover {
-  color: var(--accent);
-  text-decoration: none;
 }
 
 .research-num {
-  min-width: 1.25rem;
-  font-family: var(--font-serif);
-  font-weight: 600;
-  color: var(--accent);
+  display: inline-block;
+  min-width: 2em;
+  color: #000;
 }
 
+/* Roman numeral beside each theme heading, set like the heading itself. */
 section.theme {
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr);
-  gap: 1rem;
-  margin: 0;
-  padding: 1.75rem 0;
-  scroll-margin-top: 1rem;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
 }
-
 
 .theme-num {
-  font-family: var(--font-serif);
-  font-size: 1.6rem;
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--accent);
-}
-
-.theme h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.45rem;
-  line-height: 1.25;
-}
-
-.theme-content {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.theme-text p {
-  margin-top: 0;
-}
-
-.theme-text > :last-child {
-  margin-bottom: 0;
+  margin: 0.83em 0;
+  font-size: 1.5em;
+  font-weight: bold;
 }
 
 .theme h3 {
-  margin: 1.25rem 0 0.5rem;
-  font-size: 1rem;
+  margin: 1rem 0 0.25rem;
+  font-size: 1em;
   font-style: italic;
-  letter-spacing: 0;
 }
 
 .theme-papers {
-  display: grid;
-  gap: 0.45rem;
-  margin: 0;
-  padding-left: 1.25rem;
-  font-size: 0.95rem;
+  margin-top: 0;
+  padding-left: 1.5rem;
+}
+
+.theme-papers li {
+  margin-bottom: 0.25rem;
 }
 
 .theme-paper {
-  margin: 0;
-  font-size: 0.95rem;
-}
-
-.theme-paper cite {
-  color: var(--text-muted);
-}
-
-.theme-papers li::marker {
-  color: var(--text-muted);
-}
-
-.theme-papers cite {
-  color: var(--text-muted);
+  margin-top: 0;
 }
 
 .research-figure {
-  width: 280px;
-  margin: 0;
+  float: right;
+  width: 260px;
+  margin: 0 0 1rem 1.25rem;
 }
 
-/* Shown by site.js once its optional image has loaded. */
 .research-figure:not(.is-loaded) {
   display: none;
 }
 
 .research-figure img {
-  display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: #fff;
 }
 
 /* ---------- Software ---------- */
 
 .software-list {
+  padding-left: 0;
   list-style: none;
-  margin: 0 0 1.5rem;
-  padding: 0;
 }
 
 .software-item {
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.software-item:first-child {
-  padding-top: 0.25rem;
+  margin-bottom: 1.25rem;
 }
 
 .software-item h2 {
-  margin: 0 0 0.35rem;
-}
-
-.software-item h2 a {
-  color: var(--text);
+  margin: 0.5rem 0 0.25rem;
 }
 
 .software-item p {
-  max-width: 46rem;
-  margin: 0;
-  color: var(--text-muted);
-}
-
-.software-meta {
-  margin: 0.5rem 0 0;
-  font-size: 0.9rem;
-  color: var(--text-muted);
+  margin: 0.25rem 0;
 }
 
 .software-install {
-  display: inline-block;
-  margin: 0.6rem 0 0;
-  padding: 0.3rem 0.6rem;
-  border-radius: 4px;
-  background: var(--surface-2);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.8rem;
-}
-
-.software-install[hidden] {
-  display: none;
+  margin: 0.4rem 0;
 }
 
 /* ---------- Narrow screens ---------- */
 
-@media (max-width: 800px) {
-  .research-figure {
-    width: 100%;
-    max-width: 420px;
-  }
-}
-
-@media (max-width: 700px) {
-  .paper-meta-row {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-}
-
 @media (max-width: 600px) {
   body {
-    padding: 1.25rem 1rem;
-  }
-  section.theme {
-    grid-template-columns: 1.75rem minmax(0, 1fr);
-    gap: 0.5rem;
-  }
-  .theme-num {
-    font-size: 1.3rem;
+    margin: 1rem;
   }
   .profile-photo {
     width: 96px;
     height: 96px;
-  }
-  .news-item {
-    grid-template-columns: 1fr;
-    gap: 0.1rem;
-  }
-  .paper-card {
-    gap: 0.5rem;
   }
   .paper-card.has-figure {
     grid-template-columns: 104px minmax(0, 1fr);
